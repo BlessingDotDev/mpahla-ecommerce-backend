@@ -1,21 +1,28 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
 const cartSchema = new mongoose.Schema(
   {
-    items: [
-      {
-        product: {
-          type: mongoose.Schema.Types.ObjectId,
-          ref: "Product"
-        },
-        quantity: {
-          type: Number,
-          default: 1
-        }
-      }
-    ]
+    product: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Product",
+      required: true
+    },
+
+    quantity: {
+      type: Number,
+      required: true,
+      min: 1
+    },
+
+    deliveryOption: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "DeliveryOption",
+      required: true
+    }
   },
-  { timestamps: true }
+  
+  { timestamps: true } 
 );
+
 
 export const Cart = mongoose.model("Cart", cartSchema);
