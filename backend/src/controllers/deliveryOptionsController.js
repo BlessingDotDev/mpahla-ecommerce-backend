@@ -1,4 +1,4 @@
-import { DeliveryOption } from "../models/deliveryOptionModel.js";
+import { DeliveryOption } from "../models/DeliveryOption.js";
 
 /**
  * Get all delivery options

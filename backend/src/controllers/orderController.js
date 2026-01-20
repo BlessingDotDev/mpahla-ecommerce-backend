@@ -1,5 +1,5 @@
-import { Order } from "../models/ordersModel.js";
-import { Cart } from "../models/cartModel.js"; // optional if placing from cart
+import { Order } from "../models/Order.js";
+import { Cart } from "../models/Cart.js"; // optional if placing from cart
 import mongoose from "mongoose";
 
 /**

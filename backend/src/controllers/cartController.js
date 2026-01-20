@@ -1,4 +1,4 @@
-import { Cart } from "../models/cartModel.js";
+import { Cart } from "../models/Cart.js";
 
 //creates a cart if it doesnt exist
 
