@@ -1,35 +1,27 @@
-import express from 'express';
-import { Cart } from '../models/Cart.js';
-import { Order } from '../models/Order.js';
+import express from "express";
+import {
+  placeOrder,
+  getOrders,
+  getOrderById,
+  updateOrder,
+  deleteOrder
+} from "../controllers/orderController.js";
 
 const router = express.Router();
 
-// Create order
-router.post("/", async (req, res) => {
-  const cart = await Cart.findOne().populate("items.product");
+// Create a new order (from cart or direct)
+router.post("/", placeOrder);
 
-  if (!cart || cart.items.length === 0) {
-    return res.status(400).json({ message: "Cart is empty" });
-  }
+// Get all orders
+router.get("/", getOrders);
 
-  const total = cart.items.reduce(
-    (sum, item) => sum + item.product.priceCents * item.quantity,
-    0
-  );
+// Get single order by ID
+router.get("/:orderId", getOrderById);
 
-  const order = await Order.create({
-    items: cart.items.map(item => ({
-      product: item.product,
-      quantity: item.quantity
-    })),
-    totalPriceCents: total
-  });
+// Update order
+router.put("/:orderId", updateOrder);
 
-  // clear cart
-  cart.items = [];
-  await cart.save();
-
-  res.json(order);
-});
+// Delete order
+router.delete("/:orderId", deleteOrder);
 
 export default router;
