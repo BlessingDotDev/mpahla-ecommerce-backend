@@ -1,39 +1,20 @@
-import express from 'express';
-import { Cart } from '../models/Cart.js';
-import { Product } from '../models/Product.js';
+import express from "express";
+import {
+  getCart,
+  addToCart,
+  updateCartItem,
+  removeCartItem,
+  clearCart,
+  getCartSummary
+} from "../controllers/cartController.js";
 
 const router = express.Router();
 
-// Get cart
-router.get("/", async (req, res) => {
-  let cart = await Cart.findOne().populate("items.product");
+router.get("/:cartId?", getCart);
+router.post("/:cartId/items", addToCart);
+router.put("/:cartId/items/:itemId", updateCartItem);
+router.delete("/:cartId/items/:itemId", removeCartItem);
+router.delete("/:cartId/items", clearCart);
+router.get("/:cartId/summary", getCartSummary);
 
-  if (!cart) {
-    cart = await Cart.create({ items: [] });
-  }
-
-  res.json(cart);
-});
-
-// Add to cart
-router.post("/add", async (req, res) => {
-  const { productId } = req.body;
-
-  let cart = await Cart.findOne();
-  if (!cart) cart = await Cart.create({ items: [] });
-
-  const itemIndex = cart.items.findIndex(
-    item => item.product.toString() === productId
-  );
-
-  if (itemIndex > -1) {
-    cart.items[itemIndex].quantity += 1;
-  } else {
-    cart.items.push({ product: productId });
-  }
-
-  await cart.save();
-  res.json(cart);
-});
-
- export default router;
+export default router;
