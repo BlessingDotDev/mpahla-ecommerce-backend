@@ -1,6 +1,6 @@
-const express = require("express");
-const Cart = require("../models/Cart");
-const Order = require("../models/Order");
+import express from 'express';
+import { Cart } from '../models/Cart.js';
+import { Order } from '../models/Order.js';
 
 const router = express.Router();
 
@@ -32,4 +32,4 @@ router.post("/", async (req, res) => {
   res.json(order);
 });
 
-module.exports = router;
+export default router;

@@ -1,9 +1,8 @@
-const express = require("express");
-const cors = require("cors");
-
-const productRoutes = require("./routes/productRoutes");
-const cartRoutes = require("./routes/cartRoutes");
-const orderRoutes = require("./routes/orderRoutes");
+import express from 'express';
+import cors from 'cors';
+import productRoutes  from './routes/productRoutes.js';
+import cartRoutes  from './routes/cartRoutes.js';
+import orderRoutes  from './routes/orderRoutes.js';
 
 const app = express();
 
@@ -14,4 +13,4 @@ app.use("/api/products", productRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
 
-module.exports = app;
+export default app;
