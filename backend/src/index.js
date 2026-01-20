@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
 import connectoDB from './config/database.js';
 import app from './app.js';
+//import { importData } from './seeder.js';
 
 dotenv.config({
   path: './.env'
