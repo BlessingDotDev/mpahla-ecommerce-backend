@@ -1,4 +1,5 @@
 import express from "express";
+
 import {
   getCart,
   addToCart,
@@ -10,7 +11,7 @@ import {
 
 const router = express.Router();
 
-router.get("/:cartId?", getCart);
+router.get("/:cartId", getCart);
 router.post("/:cartId/items", addToCart);
 router.put("/:cartId/items/:itemId", updateCartItem);
 router.delete("/:cartId/items/:itemId", removeCartItem);
