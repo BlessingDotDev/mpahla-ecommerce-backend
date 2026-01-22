@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
-import deliveryOptions from './data/deliveryOptions.js';
-import {DeliveryOption} from './models/DeliveryOption.js';
+import cart from "./data/cart.js";
+import {Cart} from './models/Cart.js';
 
 dotenv.config({
   path: './.env'
@@ -8,9 +8,9 @@ dotenv.config({
 
 export const importData = async () => {
   try {
-    await DeliveryOption.deleteMany();
+    await Cart.deleteMany();
 
-    await DeliveryOption.insertMany(deliveryOptions);
+    await Cart.insertMany(cart);
 
     console.log("data imorted");
     process.exit();

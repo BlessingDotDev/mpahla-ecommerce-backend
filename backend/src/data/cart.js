@@ -1,5 +1,4 @@
-const cart = {
-  items: [
+const cart = [
     {
       product: "65f1c812b92e7f8d4a12b111",
       quantity: 2,
@@ -11,5 +10,6 @@ const cart = {
       deliveryOption: "65f1d1a4b92e7f8d4a12d002"
     }
   ]
-};
+
+  export default cart;
 

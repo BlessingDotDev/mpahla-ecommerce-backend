@@ -1,21 +1,20 @@
 import express from "express";
-
 import {
   getCart,
-  addToCart,
+  addItemToCart,
   updateCartItem,
-  removeCartItem,
+  removeItemFromCart,
   clearCart,
-  getCartSummary
+  getCartTotal
 } from "../controllers/cartController.js";
 
 const router = express.Router();
 
-router.get("/:cartId", getCart);
-router.post("/:cartId/items", addToCart);
-router.put("/:cartId/items/:itemId", updateCartItem);
-router.delete("/:cartId/items/:itemId", removeCartItem);
-router.delete("/:cartId/items", clearCart);
-router.get("/:cartId/summary", getCartSummary);
+router.get("/", getCart);                 // Get cart
+router.post("/", addItemToCart);           // Add item to cart
+router.put("/:id", updateCartItem);        // Update item
+router.delete("/:id", removeItemFromCart); // Remove item
+router.delete("/", clearCart);             // Clear cart
+router.get("/total/amount", getCartTotal); // Get total
 
 export default router;
