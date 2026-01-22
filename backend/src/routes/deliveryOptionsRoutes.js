@@ -5,7 +5,7 @@ import {
   createDeliveryOption,
   updateDeliveryOption,
   deleteDeliveryOption
-} from "../controllers/deliveryOptionController.js";
+} from "../controllers/deliveryOptionsController.js";
 
 const router = express.Router();
 

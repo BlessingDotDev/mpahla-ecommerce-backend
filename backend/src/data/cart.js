@@ -1,13 +1,13 @@
 const cart = [
     {
-      product: "65f1c812b92e7f8d4a12b111",
+      product: "696fb0b720e9897112c5bd7f",
       quantity: 2,
-      deliveryOption: "65f1d1a4b92e7f8d4a12d001"
+      deliveryOption: "6971e3c1535c8bfb31e97d7e"
     },
     {
-      product: "65f1c845b92e7f8d4a12b222",
+      product: "696fb0b720e9897112c5bd81",
       quantity: 1,
-      deliveryOption: "65f1d1a4b92e7f8d4a12d002"
+      deliveryOption: "6971e3c1535c8bfb31e97d7c"
     }
   ]
 
