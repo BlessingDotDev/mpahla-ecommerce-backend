@@ -15,11 +15,11 @@ export const placeOrder = async (req, res) => {
     if (cartId) {
       // Fetch cart items
       const cart = await Cart.findById(cartId);
-      if (!cart || cart.items.length === 0) {
+      if (!cart || cart.length === 0) {
         return res.status(400).json({ message: "Cart is empty or invalid" });
       }
 
-      orderProducts = cart.items.map(item => ({
+      orderProducts = cart.map(item => ({
         product: item.product,
         quantity: item.quantity,
         estimatedDeliveryTime: item.deliveryOption // assuming deliveryOption is Date or you adjust
