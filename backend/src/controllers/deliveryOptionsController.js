@@ -3,10 +3,20 @@ import { DeliveryOption } from "../models/DeliveryOption.js";
 /**
  * Get all delivery options
  */
+
+const DAY_IN_MS = 24 * 60 * 60 * 1000;
+
 export const getDeliveryOptions = async (req, res) => {
   try {
     const options = await DeliveryOption.find();
-    res.status(200).json(options);
+    const now = Date.now();
+
+    const optionsWithETA = options.map(option => ({
+        ...option.toObject(),
+        estimatedDeliveryTimeMs: now + option.deliveryDays * DAY_IN_MS
+    }));
+
+    res.status(200).json(optionsWithETA);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
