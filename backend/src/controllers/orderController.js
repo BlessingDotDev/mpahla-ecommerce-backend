@@ -8,7 +8,7 @@ import mongoose from "mongoose";
  */
 export const placeOrder = async (req, res) => {
   try {
-    const { cartId, products, totalCostCents } = req.body;
+    const { cartId, totalCostCents } = req.body;
 
     let orderProducts = [];
 
