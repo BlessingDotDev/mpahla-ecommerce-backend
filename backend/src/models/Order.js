@@ -8,12 +8,12 @@ const orderSchema = new mongoose.Schema(
       default: Date.now
     },
 
-    totalCostCents: {
+    totalPriceCents: {
       type: Number,
       required: true,
       min: 0
     },
-    
+
     products: [
       {
         product: {
@@ -21,19 +21,22 @@ const orderSchema = new mongoose.Schema(
           ref: "Product",
           required: true
         },
+
         quantity: {
           type: Number,
           required: true,
           min: 1
         },
-        estimatedDeliveryTime: {
-          type: Date,
+
+        deliveryOption: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "DeliveryOption",
           required: true
         }
       }
     ]
   },
-  { timestamps: true } 
+  { timestamps: true }
 );
 
 export const Order = mongoose.model("Order", orderSchema);

@@ -1,58 +1,61 @@
 import { Order } from "../models/Order.js";
 import { Cart } from "../models/Cart.js"; // optional if placing from cart
-import mongoose from "mongoose";
+//import mongoose from "mongoose";
 
 /**
  * Place a new order
  * Either from frontend cart data or from backend cartId
  */
+
 export const placeOrder = async (req, res) => {
+  console.log("REQ BODY:", req.body);
+  console.log("cart is array:", Array.isArray(req.body.cart));
+  console.log("totalPriceCents:", req.body.totalPriceCents);
   try {
-    const { cartId, totalCostCents } = req.body;
+    const { cart, totalPriceCents } = req.body;
 
-    let orderProducts = [];
-
-    if (cartId) {
-      // Fetch cart items
-      const cart = await Cart.findById(cartId);
-      if (!cart || cart.length === 0) {
-        return res.status(400).json({ message: "Cart is empty or invalid" });
-      }
-
-      orderProducts = cart.map(item => ({
-        product: item.product,
-        quantity: item.quantity,
-        estimatedDeliveryTime: item.deliveryOption // assuming deliveryOption is Date or you adjust
-      }));
-    } else if (products) {
-      // Directly from frontend
-      orderProducts = products.map(p => ({
-        product: mongoose.Types.ObjectId(p.product),
-        quantity: p.quantity,
-        estimatedDeliveryTime: new Date(p.estimatedDeliveryTime)
-      }));
-    } else {
-      return res.status(400).json({ message: "No products or cart provided" });
+    if (!Array.isArray(cart) || cart.length === 0) {
+      return res.status(400).json({
+        message: "Cart array is required"
+      });
     }
+
+    if (!totalPriceCents) {
+      return res.status(400).json({
+        message: "totalPriceCents is required"
+      });
+    }
+
+    // Convert cart items → order products
+    const orderProducts = cart.map(item => ({
+      product: item.product,
+      quantity: item.quantity,
+      deliveryOption: item.deliveryOption
+    }));
 
     const order = await Order.create({
       orderTime: new Date(),
-      totalCostCents,
+      totalPriceCents,
       products: orderProducts
     });
 
-    res.status(201).json(order);
+    res.status(201).json({
+      id: order._id
+    });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 };
 
 /**
- * Get all orders
+ * GET ALL ORDERS
  */
 export const getOrders = async (req, res) => {
   try {
-    const orders = await Order.find().populate("products.product");
+    const orders = await Order.find()
+      .populate("products.product")
+      .populate("products.deliveryOption");
+
     res.status(200).json(orders);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -60,13 +63,15 @@ export const getOrders = async (req, res) => {
 };
 
 /**
- * Get single order by ID
+ * GET SINGLE ORDER BY ID
  */
 export const getOrderById = async (req, res) => {
   try {
-    const order = await Order.findById(req.params.orderId).populate(
-      "products.product"
-    );
+    const { orderId } = req.params;
+
+    const order = await Order.findById(orderId)
+      .populate("products.product")
+      .populate("products.deliveryOption");
 
     if (!order) {
       return res.status(404).json({ message: "Order not found" });
@@ -79,18 +84,31 @@ export const getOrderById = async (req, res) => {
 };
 
 /**
- * Update order (example: change totalCost, or product quantity/delivery)
+ * UPDATE ORDER
+ * Allowed updates:
+ * - totalPriceCents
+ * - products
  */
 export const updateOrder = async (req, res) => {
   try {
     const { orderId } = req.params;
-    const updates = req.body;
+    const { totalPriceCents, products } = req.body;
 
-    const order = await Order.findByIdAndUpdate(orderId, updates, { new: true });
+    const order = await Order.findById(orderId);
 
     if (!order) {
       return res.status(404).json({ message: "Order not found" });
     }
+
+    if (totalPriceCents !== undefined) {
+      order.totalPriceCents = totalPriceCents;
+    }
+
+    if (products) {
+      order.products = products;
+    }
+
+    await order.save();
 
     res.status(200).json(order);
   } catch (error) {
@@ -99,11 +117,12 @@ export const updateOrder = async (req, res) => {
 };
 
 /**
- * Delete an order
+ * DELETE ORDER
  */
 export const deleteOrder = async (req, res) => {
   try {
     const { orderId } = req.params;
+
     const order = await Order.findByIdAndDelete(orderId);
 
     if (!order) {
